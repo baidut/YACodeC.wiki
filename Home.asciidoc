@@ -1,0 +1,33 @@
+Welcome to the YACodeC wiki!
+
+The base idea of YACodec is from YACC（Yet Another Compiler Compiler)
+
+lex:
+
+```l
+%{
+#include <stdio.h>
+%}
+
+%%
+\xff\xd8		{printf("SOI");}		
+\xff\xd9		{printf("EOI\n");}
+\xff\xda		{printf("SOS");}
+\xff\xdb		{printf("DQT");}
+\xff\xdc		{printf("DNL");}
+\xff\xdd		{printf("DRI");}
+\xff\xde		{printf("DHP");}
+\xff\xdf		{printf("EXP");}
+\xff[\xe0-\xef]		{printf("APPn");}	
+\xff[\xf0-\xfd]		{printf("JPGn");}	
+\xff\xfe		{printf("COM");}
+.|\n			{printf(".");}
+
+%%
+int yywrap() { 
+   return 1; 
+} 
+int main(void) {
+   yylex();
+}
+```
